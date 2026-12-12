@@ -1,0 +1,10 @@
+# Game files and anything made from them never enter the repository.
+build/
+*.exe
+*.dll
+*.asi
+*.cab
+*.inc
+__pycache__/
+.DS_Store
+*.pyc

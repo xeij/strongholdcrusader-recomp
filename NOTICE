@@ -1,0 +1,44 @@
+strongholdcrusader-recomp is distributed under the GNU General Public License,
+version 2 or later (LICENSE).
+
+The engine in engine/, the prelinker in tools/ and the tests in tests/ are copied
+from stronghold2-recomp (commit caccb21, GPL-2.0-or-later), with changes made
+for this port:
+
+- translator (engine/recomp): function discovery where only some of an image's
+  sections have relocations; functions that start right after a `jmp [slot]`;
+  jump tables that a function fills itself at run time; switches whose bounds
+  check is on an offset copy of the index.
+- prelinker (tools/prelink.py): module names with spaces; whole words kept at
+  the end of a section's data.
+- Windows layer (engine/platform/win32): DirectDraw 1 in software, shown through
+  Metal (ddraw.mm); WINMM timers and waveOut (winmm.cpp); .cur and .ani cursors
+  (cursor_file.cpp); mouse wheel messages, quick taps, edge
+  scrolling, windows shown at creation, and the other KERNEL32, USER32, GDI32, WSOCK32 and Bink calls the game makes
+  (shc_misc.cpp, user32.mm); a control file that drives a running game
+  (input.cpp).
+- Bink (engine/platform/src/bink.cpp): frames copied as 5-6-5 pixels.
+
+Its own notice follows.
+
+The engine in engine/ and the tests in tests/engine/ come from scimitar-recomp
+(https://github.com/T01iK/scimitar-recomp, GPL-2.0-or-later), copied from its
+commit e3f10a6 together with changes made for this port:
+
+- translator (engine/recomp): setjmp and longjmp across translated code; flags
+  passed back by small helper functions on return; bytes after a call that does
+  not return, including far-call junk, no longer drop the function; movntq;
+  indexed lookups for images with many sections.
+- runtime (engine/runtime): guest setjmp/longjmp; exact single- and
+  double-precision x87 arithmetic on the host FPU; call tracing switches.
+- Windows layer (engine/platform/win32): prelinked guest DLLs (LoadLibrary,
+  GetProcAddress, DllMain order), CreateFileMapping lifetimes, a read-only OLE
+  compound-file reader (StgOpenStorage), the hardware mouse cursor, and the
+  KERNEL32, USER32 and DirectSound calls Stronghold 2 makes.
+- Direct3D 9 (engine/platform/win32, engine/platform/src): the fixed-function
+  pipeline as generated shaders, Shader Model 1 and 2 bytecode, FVF vertex
+  formats, state block capture, the implicit swap chain, vertex shader
+  textures.
+
+Stronghold Crusader is not included and is not covered by this license: it
+remains Firefly Studios' work, and a legally obtained copy is needed.
